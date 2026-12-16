@@ -273,4 +273,6 @@ and crash recovery, simulation history and replay, JSONL dataset generation, tel
 reporting and performance testing.
 
 ## License
-MIT License
+
+QuantumBridge is licensed under the MIT License.
+See the LICENSE file for details.
