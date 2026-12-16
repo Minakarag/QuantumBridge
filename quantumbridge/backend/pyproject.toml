@@ -1,6 +1,7 @@
 [project]
 name = "quantumbridge"
 version = "0.1.0"
+license = "MIT"
 description = "Local-first post-quantum readiness and migration simulation platform (synthetic data only)."
 requires-python = ">=3.11"
 dependencies = [
