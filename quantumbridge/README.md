@@ -273,5 +273,4 @@ and crash recovery, simulation history and replay, JSONL dataset generation, tel
 reporting and performance testing.
 
 ## License
-
-No license has been chosen yet. Until one is added, all rights are reserved by the authors.
+MIT License
