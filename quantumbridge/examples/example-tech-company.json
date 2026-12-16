@@ -1,0 +1,290 @@
+{
+  "format": "quantumbridge.organization",
+  "schema_version": 1,
+  "engine_version": "rules-0.1.0",
+  "organization": {
+    "name": "Example SaaS Company (synthetic)",
+    "description": "Synthetic software-as-a-service provider with a public API and CI pipeline.",
+    "template": "technology_company"
+  },
+  "assets": [
+    {
+      "name": "Public Web App",
+      "asset_type": "web_application",
+      "data_sensitivity": "internal",
+      "business_criticality": "high",
+      "description": "Marketing site and customer dashboard.",
+      "usages": [
+        {
+          "purpose": "key_establishment",
+          "algorithm": "X25519",
+          "key_size": null,
+          "migration_status": "in_progress",
+          "description": "TLS key exchange"
+        },
+        {
+          "purpose": "digital_signature",
+          "algorithm": "ECDSA",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": "TLS server certificate"
+        }
+      ]
+    },
+    {
+      "name": "Edge Load Balancer",
+      "asset_type": "network_gateway",
+      "data_sensitivity": "internal",
+      "business_criticality": "critical",
+      "description": "TLS termination for all public traffic.",
+      "usages": [
+        {
+          "purpose": "key_establishment",
+          "algorithm": "ML-KEM-768",
+          "key_size": null,
+          "migration_status": "migrated",
+          "description": "TLS key exchange"
+        },
+        {
+          "purpose": "digital_signature",
+          "algorithm": "ECDSA",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": "TLS server certificate"
+        }
+      ]
+    },
+    {
+      "name": "Customer API",
+      "asset_type": "api",
+      "data_sensitivity": "confidential",
+      "business_criticality": "critical",
+      "description": "Public REST API used by customers.",
+      "usages": [
+        {
+          "purpose": "digital_signature",
+          "algorithm": "Ed25519",
+          "key_size": null,
+          "migration_status": "not_started",
+          "description": "Webhook signing"
+        },
+        {
+          "purpose": "hashing",
+          "algorithm": "SHA-256",
+          "key_size": null,
+          "migration_status": "not_started",
+          "description": "API key hashing input"
+        }
+      ]
+    },
+    {
+      "name": "OAuth Server",
+      "asset_type": "authentication_server",
+      "data_sensitivity": "restricted",
+      "business_criticality": "critical",
+      "description": "Issues access tokens.",
+      "usages": [
+        {
+          "purpose": "digital_signature",
+          "algorithm": "RSA",
+          "key_size": 2048,
+          "migration_status": "planned",
+          "description": "Access token signing"
+        },
+        {
+          "purpose": "key_establishment",
+          "algorithm": "ECDH",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": "TLS key exchange"
+        }
+      ]
+    },
+    {
+      "name": "Tenant Database",
+      "asset_type": "database",
+      "data_sensitivity": "confidential",
+      "business_criticality": "critical",
+      "description": "Multi-tenant application data.",
+      "usages": [
+        {
+          "purpose": "symmetric_encryption",
+          "algorithm": "AES",
+          "key_size": 256,
+          "migration_status": "not_required",
+          "description": "Encryption at rest"
+        }
+      ]
+    },
+    {
+      "name": "Secrets Manager",
+      "asset_type": "key_management",
+      "data_sensitivity": "restricted",
+      "business_criticality": "critical",
+      "description": "Stores service credentials and data keys.",
+      "usages": [
+        {
+          "purpose": "public_key_encryption",
+          "algorithm": "RSA",
+          "key_size": 4096,
+          "migration_status": "not_started",
+          "description": "Envelope key wrapping"
+        },
+        {
+          "purpose": "symmetric_encryption",
+          "algorithm": "AES",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Build Pipeline",
+      "asset_type": "api",
+      "data_sensitivity": "internal",
+      "business_criticality": "high",
+      "description": "CI/CD system producing signed release artefacts.",
+      "usages": [
+        {
+          "purpose": "digital_signature",
+          "algorithm": "RSA",
+          "key_size": 3072,
+          "migration_status": "not_started",
+          "description": "Release artefact signing"
+        },
+        {
+          "purpose": "hashing",
+          "algorithm": "SHA-256",
+          "key_size": null,
+          "migration_status": "not_started",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Event Bus",
+      "asset_type": "communication_service",
+      "data_sensitivity": "confidential",
+      "business_criticality": "high",
+      "description": "Internal message streaming.",
+      "usages": [
+        {
+          "purpose": "key_establishment",
+          "algorithm": "ECDH",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": ""
+        },
+        {
+          "purpose": "symmetric_encryption",
+          "algorithm": "ChaCha20-Poly1305",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Snapshot Backups",
+      "asset_type": "backup_system",
+      "data_sensitivity": "confidential",
+      "business_criticality": "medium",
+      "description": "Database snapshots.",
+      "usages": [
+        {
+          "purpose": "symmetric_encryption",
+          "algorithm": "AES",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": ""
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "Public Web App",
+      "target": "Edge Load Balancer",
+      "description": "Ingress"
+    },
+    {
+      "source": "Public Web App",
+      "target": "Customer API",
+      "description": "Dashboard data"
+    },
+    {
+      "source": "Customer API",
+      "target": "Edge Load Balancer",
+      "description": "Ingress"
+    },
+    {
+      "source": "Customer API",
+      "target": "OAuth Server",
+      "description": "Token validation"
+    },
+    {
+      "source": "Customer API",
+      "target": "Tenant Database",
+      "description": "Data access"
+    },
+    {
+      "source": "Customer API",
+      "target": "Event Bus",
+      "description": "Async jobs"
+    },
+    {
+      "source": "OAuth Server",
+      "target": "Secrets Manager",
+      "description": "Signing keys"
+    },
+    {
+      "source": "Tenant Database",
+      "target": "Secrets Manager",
+      "description": "Data keys"
+    },
+    {
+      "source": "Event Bus",
+      "target": "Customer API",
+      "description": "Callbacks"
+    },
+    {
+      "source": "Build Pipeline",
+      "target": "Secrets Manager",
+      "description": "Release signing keys"
+    },
+    {
+      "source": "Snapshot Backups",
+      "target": "Tenant Database",
+      "description": "Backs up tenant data"
+    }
+  ],
+  "migration_plans": [
+    {
+      "name": "Example phase 1",
+      "description": "Illustrative first migration wave",
+      "applied_at": null,
+      "items": [
+        {
+          "asset": "Public Web App",
+          "usage_index": 0,
+          "target_algorithm": "ML-KEM-768",
+          "target_key_size": null
+        },
+        {
+          "asset": "Public Web App",
+          "usage_index": 1,
+          "target_algorithm": "ML-DSA-65",
+          "target_key_size": null
+        },
+        {
+          "asset": "Edge Load Balancer",
+          "usage_index": 1,
+          "target_algorithm": "ML-DSA-65",
+          "target_key_size": null
+        }
+      ]
+    }
+  ],
+  "assessments": []
+}

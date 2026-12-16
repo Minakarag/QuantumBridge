@@ -1,0 +1,301 @@
+{
+  "format": "quantumbridge.organization",
+  "schema_version": 1,
+  "engine_version": "rules-0.1.0",
+  "organization": {
+    "name": "Example Regional Hospital (synthetic)",
+    "description": "Synthetic hospital with health records, imaging and clinical devices.",
+    "template": "hospital"
+  },
+  "assets": [
+    {
+      "name": "Patient Portal",
+      "asset_type": "web_application",
+      "data_sensitivity": "restricted",
+      "business_criticality": "high",
+      "description": "Appointment booking and results viewing.",
+      "usages": [
+        {
+          "purpose": "key_establishment",
+          "algorithm": "X25519",
+          "key_size": null,
+          "migration_status": "not_started",
+          "description": "TLS key exchange"
+        },
+        {
+          "purpose": "digital_signature",
+          "algorithm": "RSA",
+          "key_size": 2048,
+          "migration_status": "not_started",
+          "description": "TLS server certificate"
+        }
+      ]
+    },
+    {
+      "name": "Clinical Directory",
+      "asset_type": "authentication_server",
+      "data_sensitivity": "confidential",
+      "business_criticality": "critical",
+      "description": "Staff single sign-on and badge authentication.",
+      "usages": [
+        {
+          "purpose": "digital_signature",
+          "algorithm": "RSA",
+          "key_size": 2048,
+          "migration_status": "not_started",
+          "description": "SAML assertion signing"
+        },
+        {
+          "purpose": "hashing",
+          "algorithm": "SHA-256",
+          "key_size": null,
+          "migration_status": "not_started",
+          "description": ""
+        },
+        {
+          "purpose": "key_establishment",
+          "algorithm": "ECDH",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": "TLS key exchange"
+        }
+      ]
+    },
+    {
+      "name": "Health Records Database",
+      "asset_type": "database",
+      "data_sensitivity": "restricted",
+      "business_criticality": "critical",
+      "description": "Electronic health records (long confidentiality lifetime).",
+      "usages": [
+        {
+          "purpose": "symmetric_encryption",
+          "algorithm": "AES",
+          "key_size": 256,
+          "migration_status": "not_required",
+          "description": "Encryption at rest"
+        },
+        {
+          "purpose": "key_establishment",
+          "algorithm": "RSA",
+          "key_size": 2048,
+          "migration_status": "not_started",
+          "description": "Replication channel key transport"
+        }
+      ]
+    },
+    {
+      "name": "Clinical Integration API",
+      "asset_type": "api",
+      "data_sensitivity": "restricted",
+      "business_criticality": "critical",
+      "description": "HL7/FHIR-style integration between clinical systems.",
+      "usages": [
+        {
+          "purpose": "key_establishment",
+          "algorithm": "ECDH",
+          "key_size": 384,
+          "migration_status": "planned",
+          "description": "TLS key exchange"
+        },
+        {
+          "purpose": "digital_signature",
+          "algorithm": "ECDSA",
+          "key_size": 384,
+          "migration_status": "not_started",
+          "description": "TLS server certificate"
+        }
+      ]
+    },
+    {
+      "name": "Imaging Archive",
+      "asset_type": "database",
+      "data_sensitivity": "restricted",
+      "business_criticality": "high",
+      "description": "Medical imaging storage.",
+      "usages": [
+        {
+          "purpose": "symmetric_encryption",
+          "algorithm": "AES",
+          "key_size": 128,
+          "migration_status": "not_started",
+          "description": ""
+        },
+        {
+          "purpose": "hashing",
+          "algorithm": "MD5",
+          "key_size": null,
+          "migration_status": "not_started",
+          "description": "Legacy image checksums"
+        }
+      ]
+    },
+    {
+      "name": "Infusion Pump Network",
+      "asset_type": "iot_device",
+      "data_sensitivity": "confidential",
+      "business_criticality": "critical",
+      "description": "Connected bedside devices (long device lifetime).",
+      "usages": [
+        {
+          "purpose": "digital_signature",
+          "algorithm": "ECDSA",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": "Firmware signature verification"
+        },
+        {
+          "purpose": "symmetric_encryption",
+          "algorithm": "AES",
+          "key_size": 128,
+          "migration_status": "not_started",
+          "description": "Device telemetry"
+        }
+      ]
+    },
+    {
+      "name": "Staff Messaging",
+      "asset_type": "communication_service",
+      "data_sensitivity": "confidential",
+      "business_criticality": "medium",
+      "description": "Secure clinical messaging.",
+      "usages": [
+        {
+          "purpose": "key_establishment",
+          "algorithm": "X25519",
+          "key_size": null,
+          "migration_status": "in_progress",
+          "description": "End-to-end session keys"
+        },
+        {
+          "purpose": "digital_signature",
+          "algorithm": "Ed25519",
+          "key_size": null,
+          "migration_status": "not_started",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "name": "Records Backup",
+      "asset_type": "backup_system",
+      "data_sensitivity": "restricted",
+      "business_criticality": "medium",
+      "description": "Encrypted backups of clinical data.",
+      "usages": [
+        {
+          "purpose": "symmetric_encryption",
+          "algorithm": "AES",
+          "key_size": 256,
+          "migration_status": "not_started",
+          "description": ""
+        },
+        {
+          "purpose": "public_key_encryption",
+          "algorithm": "RSA",
+          "key_size": 3072,
+          "migration_status": "not_started",
+          "description": "Backup key wrapping"
+        }
+      ]
+    },
+    {
+      "name": "Hospital Edge Firewall",
+      "asset_type": "network_gateway",
+      "data_sensitivity": "internal",
+      "business_criticality": "high",
+      "description": "Perimeter gateway and remote access VPN.",
+      "usages": [
+        {
+          "purpose": "key_establishment",
+          "algorithm": "DH",
+          "key_size": 2048,
+          "migration_status": "not_started",
+          "description": ""
+        },
+        {
+          "purpose": "digital_signature",
+          "algorithm": "RSA",
+          "key_size": 2048,
+          "migration_status": "not_started",
+          "description": "TLS server certificate"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "source": "Patient Portal",
+      "target": "Clinical Integration API",
+      "description": "Results retrieval"
+    },
+    {
+      "source": "Patient Portal",
+      "target": "Hospital Edge Firewall",
+      "description": "Ingress"
+    },
+    {
+      "source": "Clinical Integration API",
+      "target": "Health Records Database",
+      "description": "Record access"
+    },
+    {
+      "source": "Clinical Integration API",
+      "target": "Imaging Archive",
+      "description": "Image retrieval"
+    },
+    {
+      "source": "Clinical Integration API",
+      "target": "Clinical Directory",
+      "description": "Service authentication"
+    },
+    {
+      "source": "Infusion Pump Network",
+      "target": "Clinical Integration API",
+      "description": "Dose orders"
+    },
+    {
+      "source": "Staff Messaging",
+      "target": "Clinical Directory",
+      "description": "User authentication"
+    },
+    {
+      "source": "Records Backup",
+      "target": "Health Records Database",
+      "description": "Backs up records"
+    },
+    {
+      "source": "Records Backup",
+      "target": "Imaging Archive",
+      "description": "Backs up images"
+    }
+  ],
+  "migration_plans": [
+    {
+      "name": "Example phase 1",
+      "description": "Illustrative first migration wave",
+      "applied_at": null,
+      "items": [
+        {
+          "asset": "Patient Portal",
+          "usage_index": 0,
+          "target_algorithm": "ML-KEM-768",
+          "target_key_size": null
+        },
+        {
+          "asset": "Patient Portal",
+          "usage_index": 1,
+          "target_algorithm": "ML-DSA-65",
+          "target_key_size": null
+        },
+        {
+          "asset": "Clinical Directory",
+          "usage_index": 0,
+          "target_algorithm": "ML-DSA-65",
+          "target_key_size": null
+        }
+      ]
+    }
+  ],
+  "assessments": []
+}
